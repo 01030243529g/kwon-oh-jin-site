@@ -259,8 +259,34 @@ export default function Home() {
       </section>
 
       <section className="book section" id="book">
-        <div className="book-cover" aria-label="책 표지 미리보기"><p>43년 현장 경영자가 전하는<br />소상공인·중소기업 경영의 기본 철학</p><h3>사장은<br />멈추면 안 된다</h3><span>권오진</span></div>
-        <div className="book-copy"><p className="kicker">BOOK · 57 FIELD ESSAYS</p><h2>현장의 언어로 전하는<br />흔들리지 않는 경영의 기본</h2><p>『사장은 멈추면 안 된다』는 43년의 경영 경험을 57편의 실전 원고로 정리한 책입니다. 시대가 달라져도 변하지 않는 경영의 본질과 지금 반드시 바꿔야 할 실행 전략을 일곱 개의 축으로 담았습니다.</p><ul><li>사장의 생각과 경영의 중심</li><li>위기와 지속가능성</li><li>현금 흐름·정책자금·사업구조</li><li>시장·마케팅·판매의 원리</li><li>서비스와 고객 신뢰</li><li>직원·리더십·조직관리</li><li>AI·디지털·차세대 경영</li></ul></div>
+        <a
+          className="published-book-cover"
+          href="https://bookk.co.kr/bookStore/6b0c452b3e0ced6504dee059"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="부크크에서 권오진의 경영스토리 보기"
+        >
+          <img
+            src="https://file.bookk.co.kr/thumbnails/products/6b0c452b3e0ced6504dee059/thumbnail?q=100&w=500"
+            alt="권오진의 경영스토리 전자책 표지"
+          />
+        </a>
+        <div className="book-copy">
+          <p className="kicker">PUBLISHED BOOK · 경영 일반</p>
+          <span className="book-status">저서 공개</span>
+          <h2>권오진의 경영스토리</h2>
+          <p className="book-subtitle">하루 1분, 만화로 읽는 사장님 경영 수업</p>
+          <p>43년 동안 기업과 사업의 현장에서 쌓은 경험을 소상공인과 중소기업 대표가 바로 이해하고 실천할 수 있도록 56편의 경영 이야기로 정리했습니다. 매출과 현금흐름, 정책자금, 고객과 서비스, 조직관리와 AI 시대의 경영전략을 만화와 핵심 실천 포인트로 쉽게 전합니다.</p>
+          <dl className="book-meta">
+            <div><dt>저자</dt><dd>권오진, 김주연</dd></div>
+            <div><dt>형태</dt><dd>전자책 · PDF</dd></div>
+            <div><dt>가격</dt><dd>8,000원</dd></div>
+            <div><dt>ISBN</dt><dd>9791112380630</dd></div>
+          </dl>
+          <a className="button book-link" href="https://bookk.co.kr/bookStore/6b0c452b3e0ced6504dee059" target="_blank" rel="noreferrer">
+            부크크에서 책 보기 <span>→</span>
+          </a>
+        </div>
       </section>
 
       <section className="consultation section" id="consultation">
@@ -300,3 +326,4 @@ export default function Home() {
     </main>
   );
 }
+
