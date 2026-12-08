@@ -261,10 +261,10 @@ export default function Home() {
       <section className="book section" id="book">
         <a
           className="published-book-cover"
-          href="https://bookk.co.kr/bookStore/6b0c452b3e0ced6504dee059"
+          href="https://www.yes24.com/product/goods/203204115"
           target="_blank"
           rel="noreferrer"
-          aria-label="부크크에서 권오진의 경영스토리 보기"
+          aria-label="YES24에서 권오진의 경영스토리 보기"
         >
           <img
             src="https://file.bookk.co.kr/thumbnails/products/6b0c452b3e0ced6504dee059/thumbnail?q=100&w=500"
@@ -283,8 +283,8 @@ export default function Home() {
             <div><dt>가격</dt><dd>8,000원</dd></div>
             <div><dt>ISBN</dt><dd>9791112380630</dd></div>
           </dl>
-          <a className="button book-link" href="https://bookk.co.kr/bookStore/6b0c452b3e0ced6504dee059" target="_blank" rel="noreferrer">
-            부크크에서 책 보기 <span>→</span>
+          <a className="button book-link" href="https://www.yes24.com/product/goods/203204115" target="_blank" rel="noreferrer">
+            YES24에서 책 보기 <span>→</span>
           </a>
         </div>
       </section>
