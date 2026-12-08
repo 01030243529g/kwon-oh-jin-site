@@ -246,7 +246,7 @@ export default function Home() {
           <p className="section-summary">정책자금과 현금 흐름, 소상공인 지원사업을 쉽게 이해하고 준비할 수 있도록 핵심만 정리했습니다.</p>
         </div>
         <div className="home-insight-grid">
-          {insights.map((item) => (
+          {[...insights].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).map((item) => (
             <article key={item.slug}>
               <div><span>{item.category}</span><time dateTime={item.publishedAt}>{item.readTime}</time></div>
               <h3><Link href={`/insights/${item.slug}`}>{item.title}</Link></h3>
@@ -261,10 +261,10 @@ export default function Home() {
       <section className="book section" id="book">
         <a
           className="published-book-cover"
-          href="https://www.yes24.com/product/goods/203204115"
+          href="https://www.yes24.com/product/goods/203744755"
           target="_blank"
           rel="noreferrer"
-          aria-label="YES24에서 권오진의 경영스토리 보기"
+          aria-label="YES24에서 권오진의 경영스토리 종이책 보기"
         >
           <img
             src="https://file.bookk.co.kr/thumbnails/products/6b0c452b3e0ced6504dee059/thumbnail?q=100&w=500"
@@ -279,12 +279,20 @@ export default function Home() {
           <p>43년 동안 기업과 사업의 현장에서 쌓은 경험을 소상공인과 중소기업 대표가 바로 이해하고 실천할 수 있도록 56편의 경영 이야기로 정리했습니다. 매출과 현금흐름, 정책자금, 고객과 서비스, 조직관리와 AI 시대의 경영전략을 만화와 핵심 실천 포인트로 쉽게 전합니다.</p>
           <dl className="book-meta">
             <div><dt>저자</dt><dd>권오진, 김주연</dd></div>
+          </dl>
+          <div className="book-copy" aria-label="종이책 안내">
+            <span className="book-status">종이책</span>
+            <a className="button book-link" href="https://www.yes24.com/product/goods/203744755" target="_blank" rel="noreferrer">
+              YES24에서 종이책 보기
+            </a>
+          </div>
+          <dl className="book-meta" aria-label="전자책 정보">
             <div><dt>형태</dt><dd>전자책 · PDF</dd></div>
             <div><dt>가격</dt><dd>8,000원</dd></div>
             <div><dt>ISBN</dt><dd>9791112380630</dd></div>
           </dl>
           <a className="button book-link" href="https://www.yes24.com/product/goods/203204115" target="_blank" rel="noreferrer">
-            YES24에서 책 보기 <span>→</span>
+            YES24에서 전자책 보기
           </a>
         </div>
       </section>
@@ -326,4 +334,3 @@ export default function Home() {
     </main>
   );
 }
-
