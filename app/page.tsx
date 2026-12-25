@@ -201,6 +201,12 @@ export default function Home() {
       <NaverBlogPosts />
 
       <section className="book section" id="book">
+        <div className="book-copy book-heading">
+          <p className="kicker">PUBLISHED BOOK · 경영 일반</p>
+          <span className="book-status">저서 공개</span>
+          <h2>권오진의 경영스토리</h2>
+        </div>
+        <p className="book-subtitle">하루 1분, 만화로 읽는 사장님 경영 수업</p>
         <a
           className="published-book-cover"
           href="https://www.yes24.com/product/goods/203744755"
@@ -213,11 +219,7 @@ export default function Home() {
             alt="권오진의 경영스토리 전자책 표지"
           />
         </a>
-        <div className="book-copy">
-          <p className="kicker">PUBLISHED BOOK · 경영 일반</p>
-          <span className="book-status">저서 공개</span>
-          <h2>권오진의 경영스토리</h2>
-          <p className="book-subtitle">하루 1분, 만화로 읽는 사장님 경영 수업</p>
+        <div className="book-copy book-details">
           <p>43년 동안 기업과 사업의 현장에서 쌓은 경험을 소상공인과 중소기업 대표가 바로 이해하고 실천할 수 있도록 56편의 경영 이야기로 정리했습니다. 매출과 현금흐름, 정책자금, 고객과 서비스, 조직관리와 AI 시대의 경영전략을 만화와 핵심 실천 포인트로 쉽게 전합니다.</p>
           <dl className="book-meta">
             <div><dt>저자</dt><dd>권오진, 김주연</dd></div>
@@ -239,22 +241,6 @@ export default function Home() {
             YES24에서 전자책 보기
           </a>
           <p className="book-reference-links">도서 정보: <a href={officialLinks.kyobo} target="_blank" rel="noopener noreferrer">교보문고</a> · <a href={officialLinks.bookk} target="_blank" rel="noopener noreferrer">부크크</a></p>
-          <div className="management-library-card">
-            <span className="management-library-label">BUSINESS LIBRARY</span>
-            <h3>권오진의 경영 서재</h3>
-            <p>8부 58편 카드뉴스 · 플래시카드 · 30문항 경영 퀴즈 · 실전편 미리보기</p>
-            <a
-              className="management-library-link"
-              href="https://pickle.com/m/MzXd0Wv5KDRJL1ylBHMV5Q"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              권오진의 경영 서재 열기
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5" />
-              </svg>
-            </a>
-          </div>
         </div>
       </section>
 
@@ -264,6 +250,7 @@ export default function Home() {
           <h2>정책자금 상담 신청</h2>
           <p>기업의 현재 상황과 필요한 지원 내용을 남겨주시면 정책자금·정부지원자금 상담에 필요한 내용을 미리 살펴보고 연락드리겠습니다.</p>
         </div>
+        <div id="policy-form"><ConsultationForm /></div>
         <div className="faq" id="faq" aria-labelledby="faq-title">
           <div className="faq-heading">
             <p className="kicker">FREQUENTLY ASKED QUESTIONS</p>
@@ -279,7 +266,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div id="policy-form"><ConsultationForm /></div>
       </section>
 
       <section className="contact section" id="contact">

@@ -33,8 +33,9 @@ test("renders production SEO metadata", async () => {
   const html = await response.text();
   assert.match(html, seoTitle);
   assert.doesNotMatch(html, developmentPreviewMeta);
-  assert.match(html, /<a(?=[^>]*href="https:\/\/pickle\.com\/m\/MzXd0Wv5KDRJL1ylBHMV5Q")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>권오진의 경영 서재 열기/);
-  assert.match(html, /8부 58편 카드뉴스 · 플래시카드 · 30문항 경영 퀴즈 · 실전편 미리보기/);
+  assert.doesNotMatch(html, /class="management-library-card"|권오진의 경영 서재 열기/);
+  assert.equal((html.match(/href="https:\/\/pickle\.com\/m\/MzXd0Wv5KDRJL1ylBHMV5Q"/g) ?? []).length, 1);
+  assert.match(html, /class="book-subtitle"[^>]*>하루 1분, 만화로 읽는 사장님 경영 수업<\/p>/);
   assert.match(html, /https:\/\/www\.yes24\.com\/product\/goods\/203744755/);
   assert.match(html, /https:\/\/www\.yes24\.com\/product\/goods\/203204115/);
   assert.equal((html.match(/class="naver-blog-card"/g) ?? []).length, 6);
@@ -53,6 +54,7 @@ test("renders production SEO metadata", async () => {
   assert.match(quickMenu, /href="#policy-form"[^>]*>[\s\S]*?<b>정책자금<\/b>/);
   assert.equal((quickMenu.match(/href="#policy-form"/g) ?? []).length, 2);
   assert.match(html, /<div id="policy-form"><form[^>]*class="consultation-form"/);
+  assert.ok(html.indexOf('id="policy-form"') < html.indexOf('id="faq"'), "consultation form must precede the FAQ section");
   const form = html.match(/<form[^>]*class="consultation-form"[^>]*>([\s\S]*?)<\/form>/)?.[1] ?? "";
   const fields = [...form.matchAll(/<(?:input|select|textarea)\b[^>]*>/g)].map(match => match[0]);
   const requiredNames = fields.filter(field => /\brequired(?:="")?(?:\s|\/?>)/.test(field)).map(field => field.match(/\bname="([^"]+)"/)?.[1]);
