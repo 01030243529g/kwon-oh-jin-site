@@ -294,6 +294,22 @@ export default function Home() {
           <a className="button book-link" href="https://www.yes24.com/product/goods/203204115" target="_blank" rel="noreferrer">
             YES24에서 전자책 보기
           </a>
+          <div className="management-library-card">
+            <span className="management-library-label">BUSINESS LIBRARY</span>
+            <h3>권오진의 경영 서재</h3>
+            <p>8부 58편 카드뉴스 · 플래시카드 · 30문항 경영 퀴즈 · 실전편 미리보기</p>
+            <a
+              className="management-library-link"
+              href="https://pickle.com/m/MzXd0Wv5KDRJL1ylBHMV5Q"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              권오진의 경영 서재 열기
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5" />
+              </svg>
+            </a>
+          </div>
         </div>
       </section>
 
