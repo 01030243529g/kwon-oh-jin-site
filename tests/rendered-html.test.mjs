@@ -3,7 +3,7 @@ import test from "node:test";
 
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
-const seoTitle = /<title>정책자금 상담·소상공인 지원 \| 권오진 경영자문<\/title>/i;
+const seoTitle = /<title>소상공인·중소기업 정책자금 상담 · 43년 현장 경영 권오진 \| 경영자문·저서<\/title>/i;
 
 test("renders production SEO metadata", async () => {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -41,4 +41,54 @@ test("renders production SEO metadata", async () => {
   assert.match(html, /id="naver-blog-title"[^>]*>네이버 블로그 최신 글/);
   assert.equal((html.match(/class="naver-blog-read"/g) ?? []).length, 6);
   assert.match(html, /<a(?=[^>]*href="https:\/\/blog\.naver\.com\/ojin0505")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>블로그에서 더 보기/);
+  const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? "";
+  const script = head.match(/<script[^>]*id="kwon-profile-structured-data"[^>]*>([\s\S]*?)<\/script>/i);
+  assert.ok(script, "homepage JSON-LD must be in head");
+  const graph = JSON.parse(script[1])["@graph"];
+  const person = graph.find(node => node["@type"] === "Person");
+  assert.equal(person.name, "권오진");
+  assert.equal(person.alumniOf.length, 2);
+  assert.ok(graph.some(node => node["@type"] === "Book" && node.isbn === "9791112386731"));
+  assert.ok(graph.some(node => node["@type"] === "Book" && node.isbn === "9791112380630"));
+  assert.ok(graph.some(node => node["@type"] === "Service"));
+  const faq = graph.find(node => node["@type"] === "FAQPage");
+  assert.equal(faq.mainEntity.length, 7);
+  for (const question of faq.mainEntity) {
+    assert.ok(html.includes(question.name));
+    assert.ok(html.includes(question.acceptedAnswer.text));
+  }
+  assert.match(head, /rel="canonical"[^>]*href="https:\/\/kwon-oh-jin-profile\.cool-hinny-5610\.chatgpt\.site\//);
+  assert.match(head, /property="og:image"[^>]*content="https:\/\/kwon-oh-jin-profile\.cool-hinny-5610\.chatgpt\.site\/og\.webp"/);
+  assert.match(html, /979-11-12-38673-1/);
+  const env = { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } };
+  const ctx = { waitUntil() {}, passThroughOnException() {} };
+  const request = async path => worker.fetch(new Request(`http://localhost${path}`), env, ctx);
+  const robotsResponse = await request("/robots.txt");
+  assert.equal(robotsResponse.status, 200);
+  const robots = await robotsResponse.text();
+  for (const agent of ["OAI-SearchBot", "GPTBot", "ChatGPT-User", "PerplexityBot", "Googlebot", "Yeti", "*"]) {
+    assert.ok(robots.includes(`User-Agent: ${agent}\nAllow: /`), agent);
+  }
+  const sitemapResponse = await request("/sitemap.xml");
+  assert.equal(sitemapResponse.status, 200);
+  const sitemap = await sitemapResponse.text();
+  assert.match(sitemap, /<lastmod>2026-12-25/);
+  const homepageArticlePaths = new Set([...html.matchAll(/href="(\/insights\/[^"#?]+)"/g)].map(match => match[1]));
+  assert.ok(homepageArticlePaths.size >= 6);
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.equal(sitemapUrls.length, homepageArticlePaths.size + 2);
+  for (const path of homepageArticlePaths) {
+    assert.ok(sitemapUrls.includes(`https://kwon-oh-jin-profile.cool-hinny-5610.chatgpt.site${path}`));
+  }
+  const llmsResponse = await request("/llms.txt");
+  assert.equal(llmsResponse.status, 200);
+  const llms = await llmsResponse.text();
+  assert.match(llms, /979-11-12-38673-1/);
+  assert.match(llms, /9791112380630/);
+  assert.match(llms, /https:\/\/product\.kyobobook\.co\.kr\/detail\/S000222180658/);
+  const insightsResponse = await request("/insights");
+  assert.equal(insightsResponse.status, 200);
+  const insightsHtml = await insightsResponse.text();
+  assert.doesNotMatch(insightsHtml, /id="kwon-profile-structured-data"/);
+  assert.match(insightsHtml, /property="og:url"[^>]*content="https:\/\/kwon-oh-jin-profile\.cool-hinny-5610\.chatgpt\.site\/insights"/);
 });

@@ -2,6 +2,7 @@ import ConsultationForm from "./ConsultationForm";
 import NaverBlogPosts from "./NaverBlogPosts";
 import Link from "next/link";
 import { insights } from "./insights/content";
+import { faqs, officialLinks } from "./seo";
 
 // Internal workspace sites can read the authenticated OpenAI user from the
 // forwarded request headers:
@@ -41,29 +42,6 @@ const supportingExpertise = [
   ["정부지원사업", "융자 외 보조금·사업화·판로·디지털 전환 등 지원사업을 함께 확인합니다."],
 ];
 
-const faqs = [
-  [
-    "정책자금은 누구나 받을 수 있나요?",
-    "정책자금은 업력·매출·재무상태·자금 용도 등 지원기관의 기준과 심사를 거쳐 결정됩니다. 상담은 기업의 현재 상황을 살펴보고 적합한 준비 방향을 함께 검토하는 과정이며, 승인이나 대출 실행을 보장하지 않습니다.",
-  ],
-  [
-    "창업 초기 기업이나 소상공인도 상담할 수 있나요?",
-    "네, 가능합니다. 창업 초기 기업과 소상공인을 위한 제도가 별도로 있으며, 실적이 많지 않더라도 업종·사업계획·대표자의 준비 상황 등을 기준으로 확인할 수 있습니다.",
-  ],
-  [
-    "기업인증·특허·정부지원사업도 함께 상담하나요?",
-    "네. 기업의 성장 단계와 목적에 따라 기업인증, 특허·지식재산 지원, 보조금·사업화·판로·디지털 전환 관련 정부지원사업의 활용 방향도 함께 검토합니다.",
-  ],
-  [
-    "상담을 신청하면 어떻게 진행되나요?",
-    "신청 내용을 확인한 뒤 전화 또는 카카오톡으로 연락드립니다. 기업의 현재 상황과 자금 목적을 먼저 확인하고, 필요한 자료와 다음 준비 순서를 안내합니다.",
-  ],
-  [
-    "상담받는 데 비용이 드나요?",
-    "사이트를 통한 1차 상담 신청은 무료입니다. 구체적인 자문 범위와 비용이 필요한 경우 상담 내용을 확인한 뒤 진행 전에 안내드립니다.",
-  ],
-];
-
 const timeline = [
   ["1985", "수습사원에서 시작한 경영 여정", "상지영서대학교 경영학과 졸업 후 기업 현장에 들어가 관리·영업·조직 운영의 기본을 익혔습니다."],
   ["1993", "경영 전문성 확장", "경희대학교 최고경영자대학원 과정을 수료하며 현장 경험 위에 경영의 체계를 더했습니다."],
@@ -97,45 +75,8 @@ const articles = [
 ];
 
 export default function Home() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://kwon-oh-jin-profile.cool-hinny-5610.chatgpt.site/#website",
-        url: "https://kwon-oh-jin-profile.cool-hinny-5610.chatgpt.site/",
-        name: "권오진 정책자금·경영자문",
-        description: "소상공인과 중소기업을 위한 정책자금, 정부지원자금 및 경영자문 안내",
-        inLanguage: "ko-KR",
-      },
-      {
-        "@type": "Person",
-        "@id": "https://kwon-oh-jin-profile.cool-hinny-5610.chatgpt.site/#person",
-        name: "권오진",
-        alternateName: "KWON OH JIN",
-        jobTitle: "경영자문 전문가",
-        description: "43년 현장 경험을 바탕으로 소상공인과 중소기업의 정책자금 및 경영 방향을 상담하는 현장 경영인",
-        url: "https://kwon-oh-jin-profile.cool-hinny-5610.chatgpt.site/",
-        image: "https://kwon-oh-jin-profile.cool-hinny-5610.chatgpt.site/kwon-oh-jin-white-shirt-frame.webp",
-        email: "mailto:ojin0505@naver.com",
-        telephone: "+82-10-6239-0158",
-        knowsAbout: ["정책자금", "소상공인 지원", "정부지원자금", "기업인증", "특허", "지식재산", "정부지원사업", "경영자문"],
-        sameAs: ["https://blog.naver.com/ojin0505", "https://litt.ly/ojin0158"],
-      },
-      {
-        "@type": "Service",
-        "@id": "https://kwon-oh-jin-profile.cool-hinny-5610.chatgpt.site/#service",
-        name: "정책자금·소상공인 경영자문",
-        provider: { "@id": "https://kwon-oh-jin-profile.cool-hinny-5610.chatgpt.site/#person" },
-        areaServed: { "@type": "Country", name: "대한민국" },
-        serviceType: ["정책자금 상담", "소상공인 지원", "정부지원자금 안내", "기업인증", "특허·지식재산 지원", "정부지원사업"],
-      },
-    ],
-  };
-
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="권오진 프로필 첫 화면">
           <strong>권오진</strong><span>KWON OH JIN</span>
@@ -178,6 +119,7 @@ export default function Home() {
         <div className="intro-copy">
           <p className="intro-quote">“고객을 이해하는 기업이 성장하고, 변화를 읽는 기업이 살아남으며, 실행하는 기업이 결국 성공합니다.”</p>
           <p>권오진은 수습사원으로 사회생활을 시작해 수많은 실패와 도전, 위기를 지나 대표의 자리까지 오른 현장 경영인입니다. 대한여행사 대표 재임 중에는 일본 인바운드의 전통 위에 해외 패키지 사업을 강화하고, 골프·예술기행·성지순례·인센티브 등 차별화된 테마여행의 가능성을 넓혔습니다.</p>
+          <p>43년 현장 경영 경험을 쌓았으며, ㈜대한여행사와 ㈜대한관광여행사 대표이사를 역임했습니다.</p>
           <p>현재는 관광·서비스산업에서 쌓은 경영 경험을 바탕으로 소상공인과 중소기업의 정책자금, 정부지원자금, 기업인증과 정부지원사업을 함께 살펴보며 기업의 현실에 맞는 성장 방향을 전하고 있습니다.</p>
           <blockquote className="moved-field-note"><span>FIELD NOTE</span><strong>“변화를 읽는 기업이 살아남고, 실행하는 기업이 성공합니다.”</strong><small>권오진 · 43년 현장 경영인</small></blockquote>
         </div>
@@ -282,6 +224,8 @@ export default function Home() {
           <p>43년 동안 기업과 사업의 현장에서 쌓은 경험을 소상공인과 중소기업 대표가 바로 이해하고 실천할 수 있도록 56편의 경영 이야기로 정리했습니다. 매출과 현금흐름, 정책자금, 고객과 서비스, 조직관리와 AI 시대의 경영전략을 만화와 핵심 실천 포인트로 쉽게 전합니다.</p>
           <dl className="book-meta">
             <div><dt>저자</dt><dd>권오진, 김주연</dd></div>
+            <div><dt>출판사</dt><dd>부크크</dd></div>
+            <div><dt>종이책 ISBN</dt><dd>979-11-12-38673-1</dd></div>
           </dl>
           <div className="book-copy" aria-label="종이책 안내">
             <span className="book-status">종이책</span>
@@ -297,6 +241,7 @@ export default function Home() {
           <a className="button book-link" href="https://www.yes24.com/product/goods/203204115" target="_blank" rel="noreferrer">
             YES24에서 전자책 보기
           </a>
+          <p className="book-reference-links">도서 정보: <a href={officialLinks.kyobo} target="_blank" rel="noopener noreferrer">교보문고</a> · <a href={officialLinks.bookk} target="_blank" rel="noopener noreferrer">부크크</a></p>
           <div className="management-library-card">
             <span className="management-library-label">BUSINESS LIBRARY</span>
             <h3>권오진의 경영 서재</h3>
@@ -322,7 +267,7 @@ export default function Home() {
           <h2>정책자금 상담 신청</h2>
           <p>기업의 현재 상황과 필요한 지원 내용을 남겨주시면 정책자금·정부지원자금 상담에 필요한 내용을 미리 살펴보고 연락드리겠습니다.</p>
         </div>
-        <div className="faq" aria-labelledby="faq-title">
+        <div className="faq" id="faq" aria-labelledby="faq-title">
           <div className="faq-heading">
             <p className="kicker">FREQUENTLY ASKED QUESTIONS</p>
             <h3 id="faq-title">자주 묻는 질문</h3>

@@ -746,3 +746,7 @@ footer p{font-size:16px;font-weight:500}
 .naver-blog a:focus-visible{outline:2px solid #426b66;outline-offset:4px}
 @media(max-width:1023px){.naver-blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:599px){.naver-blog-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.naver-blog-card{padding:22px}.naver-blog-card h3{font-size:19px}.naver-blog-more{width:100%}}
+
+.book-copy .book-reference-links{margin:15px 0 0;font-size:14px!important;line-height:1.7}
+.book-reference-links a{text-decoration:underline;text-underline-offset:3px;color:#426b66;font-weight:700}
+.faq{scroll-margin-top:100px}

@@ -1,6 +1,7 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { homeJsonLd } from "../app/seo";
 
 interface Env {
   ASSETS: Fetcher;
@@ -40,7 +41,21 @@ const worker = {
       }, allowedWidths);
     }
 
-    return handler.fetch(request, env, ctx);
+    const response = await handler.fetch(request, env, ctx);
+    // Only the homepage contains the complete profile, book and FAQ answers.
+    // Keep the graph in its HTML head without injecting FAQPage on other routes.
+    if (url.pathname === "/" && response.ok && response.headers.get("content-type")?.startsWith("text/html")) {
+      const script = `<script type="application/ld+json" id="kwon-profile-structured-data">${homeJsonLd}</script>`;
+      if (typeof HTMLRewriter !== "undefined") {
+        return new HTMLRewriter().on("head", { element(head) { head.append(script, { html: true }); } }).transform(response);
+      }
+      // Node-based regression tests do not provide Cloudflare's HTMLRewriter.
+      const html = await response.text();
+      const headers = new Headers(response.headers);
+      headers.delete("content-length");
+      return new Response(html.replace("</head>", script + "</head>"), { status: response.status, headers });
+    }
+    return response;
   },
 };
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { insights, siteUrl } from "./insights/content";
+import { homeModifiedAt } from "./seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestPublishedAt = insights.reduce(
@@ -9,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${siteUrl}/`,
-      lastModified: new Date(latestPublishedAt),
+      lastModified: new Date([latestPublishedAt, homeModifiedAt].sort().at(-1)!),
       changeFrequency: "weekly",
       priority: 1,
     },

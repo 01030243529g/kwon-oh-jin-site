@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   description:
     "정책자금, 현금 흐름, 정부지원사업과 소상공인 경영을 43년 현장 경험의 언어로 쉽게 설명합니다.",
   alternates: { canonical: "/insights" },
+  openGraph: {
+    type: "website", locale: "ko_KR", url: "/insights", siteName: "권오진 정책자금·경영자문",
+    title: "소상공인·중소기업 경영 인사이트 | 권오진",
+    description: "정책자금, 현금 흐름, 정부지원사업과 소상공인 경영을 43년 현장 경험의 언어로 쉽게 설명합니다.",
+    images: [{ url: "/og.webp", width: 1200, height: 630, alt: "권오진 정책자금·경영자문" }],
+  },
 };
 
 export default function InsightsPage() {

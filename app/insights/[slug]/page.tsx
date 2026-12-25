@@ -42,8 +42,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
     dateModified: insight.publishedAt,
     inLanguage: "ko-KR",
     mainEntityOfPage: `${siteUrl}/insights/${insight.slug}`,
-    author: { "@type": "Person", name: "권오진", url: siteUrl },
-    publisher: { "@type": "Person", name: "권오진", url: siteUrl },
+    author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: "권오진", url: siteUrl },
+    publisher: { "@type": "Person", "@id": `${siteUrl}/#person`, name: "권오진", url: siteUrl },
     image: `${siteUrl}/og.webp`,
   };
 
