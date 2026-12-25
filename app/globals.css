@@ -730,3 +730,19 @@ footer p{font-size:16px;font-weight:500}
 .management-library-link:focus-visible{outline:3px solid #fffdf8;outline-offset:4px}
 @media(max-width:390px){.management-library-card{padding:20px 16px}.management-library-link{font-size:15px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.management-library-link{transition:none}.management-library-link:hover{transform:none}}
+
+/* Latest Naver blog posts (six cards, responsive, separate from insights) */
+.naver-blog{background:#f6f8f7;scroll-margin-top:90px}
+.naver-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.naver-blog-card{min-width:0;display:flex;flex-direction:column;padding:26px;background:#fff;border:1px solid #d7dedb;border-top:3px solid #547f79;border-radius:8px;box-shadow:0 8px 24px rgba(47,61,69,.06)}
+.naver-blog-card time{font-size:14px;font-weight:700;color:#62736f;font-variant-numeric:tabular-nums}
+.naver-blog-card h3,.naver-blog-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.naver-blog-card h3{margin:15px 0 10px;color:#354c5b;font-size:21px;line-height:1.48;min-height:2.96em}
+.naver-blog-card h3 a:hover,.naver-blog-card h3 a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.naver-blog-card p{margin:0 0 24px;color:#4e5c63;font-size:16px;line-height:1.65;min-height:3.3em}
+.naver-blog-read{margin-top:auto;align-self:flex-start;color:#426b66;font-size:15px;font-weight:800;padding:9px 0}
+.naver-blog-more{margin-top:30px;width:fit-content;background:#547f79;color:#fff;border-color:#547f79}
+.naver-blog-more:hover,.naver-blog-more:focus-visible{background:#426b66;border-color:#426b66}
+.naver-blog a:focus-visible{outline:2px solid #426b66;outline-offset:4px}
+@media(max-width:1023px){.naver-blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.naver-blog-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.naver-blog-card{padding:22px}.naver-blog-card h3{font-size:19px}.naver-blog-more{width:100%}}

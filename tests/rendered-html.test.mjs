@@ -37,4 +37,8 @@ test("renders production SEO metadata", async () => {
   assert.match(html, /8부 58편 카드뉴스 · 플래시카드 · 30문항 경영 퀴즈 · 실전편 미리보기/);
   assert.match(html, /https:\/\/www\.yes24\.com\/product\/goods\/203744755/);
   assert.match(html, /https:\/\/www\.yes24\.com\/product\/goods\/203204115/);
+  assert.equal((html.match(/class="naver-blog-card"/g) ?? []).length, 6);
+  assert.match(html, /id="naver-blog-title"[^>]*>네이버 블로그 최신 글/);
+  assert.equal((html.match(/class="naver-blog-read"/g) ?? []).length, 6);
+  assert.match(html, /<a(?=[^>]*href="https:\/\/blog\.naver\.com\/ojin0505")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>블로그에서 더 보기/);
 });

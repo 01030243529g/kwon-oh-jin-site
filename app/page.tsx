@@ -1,4 +1,5 @@
 import ConsultationForm from "./ConsultationForm";
+import NaverBlogPosts from "./NaverBlogPosts";
 import Link from "next/link";
 import { insights } from "./insights/content";
 
@@ -257,6 +258,8 @@ export default function Home() {
         </div>
         <Link className="button insights-all" href="/insights">경영 인사이트 전체 보기 <span>→</span></Link>
       </section>
+
+      <NaverBlogPosts />
 
       <section className="book section" id="book">
         <a
