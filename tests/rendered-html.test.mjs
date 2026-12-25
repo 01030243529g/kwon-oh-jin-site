@@ -33,4 +33,8 @@ test("renders production SEO metadata", async () => {
   const html = await response.text();
   assert.match(html, seoTitle);
   assert.doesNotMatch(html, developmentPreviewMeta);
+  assert.match(html, /<a(?=[^>]*href="https:\/\/pickle\.com\/m\/MzXd0Wv5KDRJL1ylBHMV5Q")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>권오진의 경영 서재 열기/);
+  assert.match(html, /8부 58편 카드뉴스 · 플래시카드 · 30문항 경영 퀴즈 · 실전편 미리보기/);
+  assert.match(html, /https:\/\/www\.yes24\.com\/product\/goods\/203744755/);
+  assert.match(html, /https:\/\/www\.yes24\.com\/product\/goods\/203204115/);
 });
