@@ -1,5 +1,6 @@
 import ConsultationForm from "./ConsultationForm";
 import NaverBlogPosts from "./NaverBlogPosts";
+import SiteHeader from "./SiteHeader";
 import Link from "next/link";
 import { insights } from "./insights/content";
 import { faqs, officialLinks } from "./seo";
@@ -77,14 +78,7 @@ const articles = [
 export default function Home() {
   return (
     <main>
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label="권오진 프로필 첫 화면">
-          <strong>권오진</strong><span>KWON OH JIN</span>
-        </a>
-        <nav aria-label="주요 메뉴">
-          <a href="#about">소개</a><a href="#expertise">전문영역</a><a href="#career">경력</a><a href="#philosophy">경영철학</a><Link href="/insights">경영 인사이트</Link><a href="#media">언론활동</a><a href="#book">저서</a><a className="nav-contact" href="#contact">연락</a>
-        </nav>
-      </header>
+      <SiteHeader libraryUrl={officialLinks.library} />
 
       <aside className="quick-menu" aria-label="빠른 상담 바로가기">
         <a href="tel:01062390158"><span className="quick-icon" aria-hidden="true">☎</span><b>전화상담</b></a>
@@ -120,6 +114,9 @@ export default function Home() {
           <p className="intro-quote">“고객을 이해하는 기업이 성장하고, 변화를 읽는 기업이 살아남으며, 실행하는 기업이 결국 성공합니다.”</p>
           <p>권오진은 수습사원으로 사회생활을 시작해 수많은 실패와 도전, 위기를 지나 대표의 자리까지 오른 현장 경영인입니다. 대한여행사 대표 재임 중에는 일본 인바운드의 전통 위에 해외 패키지 사업을 강화하고, 골프·예술기행·성지순례·인센티브 등 차별화된 테마여행의 가능성을 넓혔습니다.</p>
           <p>43년 현장 경영 경험을 쌓았으며, ㈜대한여행사와 ㈜대한관광여행사 대표이사를 역임했습니다.</p>
+          <nav className="profile-section-links" aria-label="권오진 상세 소개">
+            <a href="#career">경력</a><a href="#philosophy">경영철학</a><a href="#media">언론활동</a><a href="#contact">연락처</a>
+          </nav>
           <p>현재는 관광·서비스산업에서 쌓은 경영 경험을 바탕으로 소상공인과 중소기업의 정책자금, 정부지원자금, 기업인증과 정부지원사업을 함께 살펴보며 기업의 현실에 맞는 성장 방향을 전하고 있습니다.</p>
           <blockquote className="moved-field-note"><span>FIELD NOTE</span><strong>“변화를 읽는 기업이 살아남고, 실행하는 기업이 성공합니다.”</strong><small>권오진 · 43년 현장 경영인</small></blockquote>
         </div>
