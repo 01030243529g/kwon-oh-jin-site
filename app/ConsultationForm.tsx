@@ -15,7 +15,7 @@ export default function ConsultationForm() {
   }, []);
 
   function resetForm() {
-    window.history.replaceState({}, "", "/#consultation");
+    window.history.replaceState({}, "", "/#policy-form");
     setSending(false);
     setSubmitted(false);
   }

@@ -751,12 +751,12 @@ footer p{font-size:16px;font-weight:500}
 .book-reference-links a{text-decoration:underline;text-underline-offset:3px;color:#426b66;font-weight:700}
 .faq{scroll-margin-top:100px}
 
-/* Opaque sticky header — four navigation links and two primary actions. */
-.site-header{position:sticky;top:0;z-index:100;isolation:isolate;opacity:1;background:#fffdf9;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #dbe5e1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(18px,2.3vw,42px);height:86px;padding:0 clamp(20px,3vw,52px)}
+/* Opaque sticky header — six navigation links and two primary actions. */
+.site-header{position:sticky;top:0;z-index:100;isolation:isolate;opacity:1;background:#fffdf9;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #dbe5e1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,1.5vw,28px);height:86px;padding:0 clamp(18px,2.5vw,40px)}
 .site-header .header-brand{flex-shrink:0;white-space:nowrap;gap:10px}
 .site-header .header-brand strong{font-size:32px;line-height:1.2}
 .site-header .header-brand span{font-size:11px;letter-spacing:.07em}
-.site-header .header-nav{display:flex;justify-content:center;align-items:center;gap:clamp(18px,2.1vw,36px);font-size:15px;font-weight:700;white-space:nowrap}
+.site-header .header-nav{display:flex;justify-content:center;align-items:center;gap:clamp(12px,1.4vw,25px);font-size:15px;font-weight:700;white-space:nowrap}
 .site-header .header-nav a{padding:27px 0;line-height:1.4}
 .site-header .header-nav a:after{bottom:18px}
 .header-menu-toggle{display:none}
@@ -773,6 +773,9 @@ footer p{font-size:16px;font-weight:500}
 .profile-section-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 22px;font-size:15px;font-weight:700;color:#426b66}
 .profile-section-links a{text-decoration:underline;text-underline-offset:4px}
 main>section[id],#faq{scroll-margin-top:103px}
+/* Use the measured sticky-header height, including mobile's two-row header. */
+#policy-form{scroll-margin-top:calc(var(--site-header-height, 86px) + 20px)}
+main :is(h1,h2,h3,p){word-break:keep-all;overflow-wrap:break-word}
 .form-required-note{font-size:14px;line-height:1.65;color:#53615e;margin:0 0 24px}
 .form-required-mark{font-size:13px;color:#426b66;font-weight:800}
 @media(max-width:1100px){
@@ -785,6 +788,7 @@ main>section[id],#faq{scroll-margin-top:103px}
   .site-header .header-nav a{padding:12px 10px;text-align:center}
   .site-header .header-nav a:after{display:none}
   main>section[id],#faq{scroll-margin-top:94px}
+  #policy-form{scroll-margin-top:calc(var(--site-header-height, 76px) + 20px)}
 }
 @media(max-width:600px){
   .site-header{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;height:auto;min-height:112px;gap:9px 12px;padding:10px 14px 12px}
@@ -795,6 +799,7 @@ main>section[id],#faq{scroll-margin-top:103px}
   .header-action{min-width:0;min-height:43px;padding:0 7px;font-size:13px;gap:4px}
   .header-library-icon{font-size:14px}
   main>section[id],#faq{scroll-margin-top:127px}
+  #policy-form{scroll-margin-top:calc(var(--site-header-height, 134px) + 20px)}
 }
 @media(max-width:360px){.header-action{font-size:12px;padding-inline:4px}.site-header{padding-inline:10px}.header-library-icon{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.header-action{transition:none}.header-consultation::after{animation:none;opacity:0}}

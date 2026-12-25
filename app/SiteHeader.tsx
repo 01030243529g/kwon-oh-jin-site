@@ -1,21 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const primaryLinks = [
   ["#about", "소개"],
   ["#expertise", "전문영역"],
+  ["#philosophy", "경영철학"],
   ["/insights", "경영 인사이트"],
+  ["#media", "언론활동"],
   ["#book", "저서"],
 ] as const;
 
 export default function SiteHeader({ libraryUrl }: { libraryUrl: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const updateHeight = () => document.documentElement.style.setProperty("--site-header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--site-header-height");
+    };
+  }, []);
+
   return (
-    <header className="site-header" onKeyDown={event => {
+    <header ref={headerRef} className="site-header" onKeyDown={event => {
       if (event.key === "Escape") closeMenu();
     }}>
       <a className="brand header-brand" href="#top" onClick={closeMenu} aria-label="권오진 프로필 첫 화면">
@@ -35,7 +51,7 @@ export default function SiteHeader({ libraryUrl }: { libraryUrl: string }) {
         <a className="header-action header-library" href={libraryUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
           <span aria-hidden="true" className="header-library-icon">📚</span><span>디지털 서재 · 도서 퀴즈</span>
         </a>
-        <a className="header-action header-consultation" href="#consultation" onClick={closeMenu}>정책자금 문의</a>
+        <a className="header-action header-consultation" href="#policy-form" onClick={closeMenu}>정책자금 문의</a>
       </div>
     </header>
   );

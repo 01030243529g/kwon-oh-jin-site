@@ -83,8 +83,8 @@ export default function Home() {
       <aside className="quick-menu" aria-label="빠른 상담 바로가기">
         <a href="tel:01062390158"><span className="quick-icon" aria-hidden="true">☎</span><b>전화상담</b></a>
         <a href="https://open.kakao.com/o/gBcsajJi" target="_blank" rel="noreferrer"><span className="quick-icon talk" aria-hidden="true">TALK</span><b>카톡상담</b></a>
-        <a href="#consultation"><span className="quick-icon" aria-hidden="true">✎</span><b>무료상담</b></a>
-        <a href="#expertise"><span className="quick-icon" aria-hidden="true">₩</span><b>정책자금</b></a>
+        <a href="#policy-form"><span className="quick-icon" aria-hidden="true">✎</span><b>무료상담</b></a>
+        <a href="#policy-form"><span className="quick-icon" aria-hidden="true">₩</span><b>정책자금</b></a>
       </aside>
 
       <section className="hero" id="top">
@@ -142,7 +142,7 @@ export default function Home() {
           </div>
         </div>
         <p className="expertise-note">정책자금과 정부지원사업은 지원기관의 기준과 심사에 따라 결정되며, 상담은 기업 상황에 맞는 준비 방향을 함께 검토하는 과정입니다.</p>
-        <a className="button expertise-cta" href="#consultation">정책자금 상담 신청 <span>→</span></a>
+        <a className="button expertise-cta" href="#policy-form">정책자금 상담 신청 <span>→</span></a>
       </section>
 
       <section className="strengths section" id="philosophy">
@@ -279,7 +279,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <ConsultationForm />
+        <div id="policy-form"><ConsultationForm /></div>
       </section>
 
       <section className="contact section" id="contact">
