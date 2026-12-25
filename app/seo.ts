@@ -8,9 +8,8 @@ export const officialLinks = {
   blog: "https://blog.naver.com/ojin0505",
   youtube: "https://www.youtube.com/@권오진트로트",
   littly: "https://litt.ly/ojin0158",
-  paperYes24: "https://www.yes24.com/product/goods/203744755",
-  ebookYes24: "https://www.yes24.com/product/goods/203204115",
   kyobo: "https://product.kyobobook.co.kr/detail/S000222180658",
+  ebookKyoboSearch: "https://search.kyobobook.co.kr/search?keyword=9791112380630",
   bookk: "https://bookk.co.kr/bookStore/6b0c452b3e0ced6504dee059",
   library: "https://pickle.com/m/MzXd0Wv5KDRJL1ylBHMV5Q",
   consultation: `${siteUrl}/#consultation`,
@@ -29,7 +28,7 @@ export const faqs = [
   ["상담을 신청하면 어떻게 진행되나요?", "신청 내용을 확인한 뒤 전화 또는 카카오톡으로 연락드립니다. 기업의 현재 상황과 자금 목적을 먼저 확인하고, 필요한 자료와 다음 준비 순서를 안내합니다."],
   ["상담받는 데 비용이 드나요?", "사이트를 통한 1차 상담 신청은 무료입니다. 구체적인 자문 범위와 비용이 필요한 경우 상담 내용을 확인한 뒤 진행 전에 안내드립니다."],
   ["권오진은 어떤 경력을 가진 경영인인가요?", "권오진은 43년 동안 기업과 사업 현장에서 일한 경영인으로, ㈜대한여행사와 ㈜대한관광여행사 대표이사를 역임했습니다. 상지영서대학교 경영학과를 졸업하고 경희대학교 최고경영자대학원 과정을 수료했습니다."],
-  ["『권오진의 경영스토리』와 최신 블로그 글은 어디에서 볼 수 있나요?", "권오진·김주연이 함께 쓴 『권오진의 경영스토리』는 부크크 출판 도서이며, 공식 사이트 저서 섹션에 종이책과 전자책의 YES24 구매 링크가 있습니다. 종이책은 교보문고에서도 확인할 수 있고, 네이버 블로그 최신 글 6편은 공식 사이트의 네이버 블로그 섹션에서 볼 수 있습니다."],
+  ["『권오진의 경영스토리』와 최신 블로그 글은 어디에서 볼 수 있나요?", "권오진·김주연이 함께 쓴 『권오진의 경영스토리』는 부크크 출판 도서입니다. 공식 사이트 저서 섹션에서 교보문고 종이책 상세 페이지와 전자책 ISBN 검색으로 이동할 수 있으며, 네이버 블로그 최신 글 6편도 확인할 수 있습니다."],
 ] as const;
 
 const personId = `${siteUrl}/#person`;
@@ -75,12 +74,12 @@ export const homeStructuredData = {
     {
       "@type": "Book", "@id": paperId, name: "권오진의 경영스토리", author: authors, publisher,
       isbn: "9791112386731", bookFormat: "https://schema.org/Paperback", inLanguage: "ko-KR",
-      url: officialLinks.kyobo, sameAs: [officialLinks.paperYes24], exampleOfWork: { "@id": bookId },
+      url: officialLinks.kyobo, exampleOfWork: { "@id": bookId },
     },
     {
       "@type": "Book", "@id": ebookId, name: "권오진의 경영스토리", author: authors, publisher,
       isbn: "9791112380630", bookFormat: "https://schema.org/EBook", inLanguage: "ko-KR",
-      url: officialLinks.ebookYes24, exampleOfWork: { "@id": bookId },
+      url: officialLinks.book, exampleOfWork: { "@id": bookId },
     },
     {
       "@type": "Service", "@id": `${siteUrl}/#service`, name: "소상공인·중소기업 정책자금 상담 및 경영자문",

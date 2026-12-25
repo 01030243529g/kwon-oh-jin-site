@@ -30,7 +30,7 @@ export function GET() {
 - [공식 저서 소개](${link.book})
 - [교보문고 종이책 상세](${link.kyobo})
 - [부크크 도서 상세](${link.bookk})
-- [YES24 종이책](${link.paperYes24}) · [YES24 전자책](${link.ebookYes24})
+- [교보문고 전자책 ISBN 검색](${link.ebookKyoboSearch})
 - [권오진의 경영 서재 — 카드뉴스·플래시카드·경영 퀴즈](${link.library})
 
 ## 공식 채널 및 상담

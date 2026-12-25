@@ -36,8 +36,10 @@ test("renders production SEO metadata", async () => {
   assert.doesNotMatch(html, /class="management-library-card"|권오진의 경영 서재 열기/);
   assert.equal((html.match(/href="https:\/\/pickle\.com\/m\/MzXd0Wv5KDRJL1ylBHMV5Q"/g) ?? []).length, 1);
   assert.match(html, /class="book-subtitle"[^>]*>하루 1분, 만화로 읽는 사장님 경영 수업<\/p>/);
-  assert.match(html, /https:\/\/www\.yes24\.com\/product\/goods\/203744755/);
-  assert.match(html, /https:\/\/www\.yes24\.com\/product\/goods\/203204115/);
+  assert.match(html, /<a(?=[^>]*class="published-book-cover")(?=[^>]*href="https:\/\/product\.kyobobook\.co\.kr\/detail\/S000222180658")[^>]*>/);
+  assert.match(html, /<a(?=[^>]*href="https:\/\/product\.kyobobook\.co\.kr\/detail\/S000222180658")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>교보문고에서 종이책 보기<\/a>/);
+  assert.match(html, /<a(?=[^>]*href="https:\/\/search\.kyobobook\.co\.kr\/search\?keyword=9791112380630")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>교보문고에서 전자책 검색<\/a>/);
+  assert.doesNotMatch(html, /yes24\.com|YES24/);
   assert.equal((html.match(/class="naver-blog-card"/g) ?? []).length, 6);
   assert.match(html, /id="naver-blog-title"[^>]*>네이버 블로그 최신 글/);
   assert.equal((html.match(/class="naver-blog-read"/g) ?? []).length, 6);
@@ -106,6 +108,8 @@ test("renders production SEO metadata", async () => {
   assert.match(llms, /979-11-12-38673-1/);
   assert.match(llms, /9791112380630/);
   assert.match(llms, /https:\/\/product\.kyobobook\.co\.kr\/detail\/S000222180658/);
+  assert.match(llms, /https:\/\/search\.kyobobook\.co\.kr\/search\?keyword=9791112380630/);
+  assert.doesNotMatch(llms, /yes24\.com|YES24/);
   const insightsResponse = await request("/insights");
   assert.equal(insightsResponse.status, 200);
   const insightsHtml = await insightsResponse.text();

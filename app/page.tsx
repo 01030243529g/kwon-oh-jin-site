@@ -209,10 +209,10 @@ export default function Home() {
         <p className="book-subtitle">하루 1분, 만화로 읽는 사장님 경영 수업</p>
         <a
           className="published-book-cover"
-          href="https://www.yes24.com/product/goods/203744755"
+          href={officialLinks.kyobo}
           target="_blank"
-          rel="noreferrer"
-          aria-label="YES24에서 권오진의 경영스토리 종이책 보기"
+          rel="noopener noreferrer"
+          aria-label="교보문고에서 권오진의 경영스토리 종이책 보기"
         >
           <img
             src="https://file.bookk.co.kr/thumbnails/products/6b0c452b3e0ced6504dee059/thumbnail?q=100&w=500"
@@ -228,8 +228,8 @@ export default function Home() {
           </dl>
           <div className="book-copy" aria-label="종이책 안내">
             <span className="book-status">종이책</span>
-            <a className="button book-link" href="https://www.yes24.com/product/goods/203744755" target="_blank" rel="noreferrer">
-              YES24에서 종이책 보기
+            <a className="button book-link" href={officialLinks.kyobo} target="_blank" rel="noopener noreferrer">
+              교보문고에서 종이책 보기
             </a>
           </div>
           <dl className="book-meta" aria-label="전자책 정보">
@@ -237,8 +237,8 @@ export default function Home() {
             <div><dt>가격</dt><dd>8,000원</dd></div>
             <div><dt>ISBN</dt><dd>9791112380630</dd></div>
           </dl>
-          <a className="button book-link" href="https://www.yes24.com/product/goods/203204115" target="_blank" rel="noreferrer">
-            YES24에서 전자책 보기
+          <a className="button book-link" href={officialLinks.ebookKyoboSearch} target="_blank" rel="noopener noreferrer">
+            교보문고에서 전자책 검색
           </a>
           <p className="book-reference-links">도서 정보: <a href={officialLinks.kyobo} target="_blank" rel="noopener noreferrer">교보문고</a> · <a href={officialLinks.bookk} target="_blank" rel="noopener noreferrer">부크크</a></p>
         </div>
